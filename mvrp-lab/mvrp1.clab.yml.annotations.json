@@ -2,6 +2,7 @@
   "freeTextAnnotations": [],
   "freeShapeAnnotations": [],
   "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
   "groupStyleAnnotations": [],
   "networkNodeAnnotations": [],
   "nodeAnnotations": [
@@ -10,14 +11,16 @@
       "position": {
         "x": 340,
         "y": 320
-      }
+      },
+      "interfacePattern": "ge-0/0/{n:0}"
     },
     {
       "id": "sw2",
       "position": {
         "x": 340,
         "y": 460
-      }
+      },
+      "interfacePattern": "ge-0/0/{n:0}"
     },
     {
       "id": "h10a",

@@ -3,24 +3,24 @@ sw1:
     username: admin
     password: admin@123
     platform: juniper_vjunosswitch
-    hostname: 172.20.20.6
+    hostname: 172.20.20.3
 sw2:
     username: admin
     password: admin@123
     platform: juniper_vjunosswitch
-    hostname: 172.20.20.7
+    hostname: 172.20.20.4
 h10a:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.8
+    hostname: 172.20.20.5
 h10b:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.4
+    hostname: 172.20.20.6
 h20a:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.5
+    hostname: 172.20.20.2

@@ -12,14 +12,14 @@ all:
         ansible_password: admin@123
       hosts:
         clab-mvrp1-sw1:
-          ansible_host: 172.20.20.6
+          ansible_host: 172.20.20.3
         clab-mvrp1-sw2:
-          ansible_host: 172.20.20.7
+          ansible_host: 172.20.20.4
     linux:
       hosts:
         clab-mvrp1-h10a:
-          ansible_host: 172.20.20.8
-        clab-mvrp1-h10b:
-          ansible_host: 172.20.20.4
-        clab-mvrp1-h20a:
           ansible_host: 172.20.20.5
+        clab-mvrp1-h10b:
+          ansible_host: 172.20.20.6
+        clab-mvrp1-h20a:
+          ansible_host: 172.20.20.2
