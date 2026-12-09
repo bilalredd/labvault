@@ -1,0 +1,66 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "sw1",
+      "interfacePattern": "ge-0/0/{n:0}",
+      "position": {
+        "x": 320,
+        "y": 380
+      },
+      "icon": "switch"
+    },
+    {
+      "id": "sw2",
+      "interfacePattern": "ge-0/0/{n:0}",
+      "position": {
+        "x": 320,
+        "y": 220
+      },
+      "icon": "switch"
+    },
+    {
+      "id": "h10a",
+      "position": {
+        "x": 220,
+        "y": 500
+      },
+      "icon": "client"
+    },
+    {
+      "id": "h10b",
+      "position": {
+        "x": 420,
+        "y": 100
+      },
+      "icon": "client",
+      "iconCornerRadius": 0
+    },
+    {
+      "id": "h20a",
+      "position": {
+        "x": 420,
+        "y": 500
+      },
+      "icon": "client"
+    },
+    {
+      "id": "h20b",
+      "position": {
+        "x": 220,
+        "y": 100
+      },
+      "icon": "client"
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}

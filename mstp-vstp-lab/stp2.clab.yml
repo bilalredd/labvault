@@ -1,0 +1,45 @@
+name: stp2
+
+topology:
+  kinds:
+    juniper_vjunosswitch:
+      image: vrnetlab/juniper_vjunos-switch:26.2R1.7
+    linux:
+      image: alpine:latest
+  nodes:
+    sw1:
+      kind: juniper_vjunosswitch
+      startup-config: configs/sw1.cfg
+    sw2:
+      kind: juniper_vjunosswitch
+      startup-config: configs/sw2.cfg
+    h10a:
+      kind: linux
+      exec:
+        - ip addr add 10.0.10.1/24 dev eth1
+        - ip link set eth1 up
+    h10b:
+      kind: linux
+      exec:
+        - ip addr add 10.0.10.2/24 dev eth1
+        - ip link set eth1 up
+    h20a:
+      kind: linux
+      exec:
+        - ip addr add 10.0.20.1/24 dev eth1
+        - ip link set eth1 up
+    h20b:
+      kind: linux
+      exec:
+        - ip addr add 10.0.20.2/24 dev eth1
+        - ip link set eth1 up
+
+  links:
+    # Two parallel links between the switches: this is the loop
+    - endpoints: [ "sw1:ge-0/0/0", "sw2:ge-0/0/0" ]
+    - endpoints: [ "sw1:ge-0/0/1", "sw2:ge-0/0/1" ]
+    # Hosts
+    - endpoints: [ "sw1:ge-0/0/2", "h10a:eth1" ]
+    - endpoints: [ "sw1:ge-0/0/3", "h20a:eth1" ]
+    - endpoints: [ "sw2:ge-0/0/2", "h10b:eth1" ]
+    - endpoints: [ "sw2:ge-0/0/3", "h20b:eth1" ]
