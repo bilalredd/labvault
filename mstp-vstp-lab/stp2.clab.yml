@@ -9,10 +9,10 @@ topology:
   nodes:
     sw1:
       kind: juniper_vjunosswitch
-      startup-config: configs/sw1.cfg
+      startup-config: configs/sw1/config/startup-config.cfg
     sw2:
       kind: juniper_vjunosswitch
-      startup-config: configs/sw2.cfg
+      startup-config: configs/sw2/config/startup-config.cfg
     h10a:
       kind: linux
       exec:
