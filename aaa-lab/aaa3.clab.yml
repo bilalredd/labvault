@@ -1,0 +1,66 @@
+name: aaa3
+
+topology:
+  kinds:
+    juniper_vjunosswitch:
+      image: vrnetlab/juniper_vjunos-switch:26.2R1.7
+    linux:
+      image: alpine:latest
+  nodes:
+    sw1:
+      kind: juniper_vjunosswitch
+      startup-config: configs/startup-config.cfg
+
+    radius:
+      kind: linux
+      binds:
+        - radius:/config:ro
+      exec:
+        - ip addr add 10.0.100.10/24 dev eth1
+        - ip link set eth1 up
+        - apk add --no-cache freeradius freeradius-eap freeradius-radclient
+        - cp /config/clients.conf /etc/raddb/clients.conf
+        - cp /config/authorize /etc/raddb/mods-config/files/authorize
+        - cp /config/eap /etc/raddb/mods-enabled/eap
+        - radiusd
+
+    srv-corp:
+      kind: linux
+      exec:
+        - ip addr add 10.0.0.100/24 dev eth1
+        - ip link set eth1 up
+    srv-guest:
+      kind: linux
+      exec:
+        - ip addr add 10.0.0.200/24 dev eth1
+        - ip link set eth1 up
+
+    h-dot1x:
+      kind: linux
+      binds:
+        - supplicant:/config:ro
+      exec:
+        - ip link set eth1 address aa:c1:ab:00:00:03
+        - ip addr add 10.0.0.3/24 dev eth1
+        - ip link set eth1 up
+        - apk add --no-cache wpa_supplicant
+    h-mac:
+      kind: linux
+      exec:
+        - ip link set eth1 address aa:c1:ab:00:00:04
+        - ip addr add 10.0.0.4/24 dev eth1
+        - ip link set eth1 up
+    h-guest:
+      kind: linux
+      exec:
+        - ip link set eth1 address aa:c1:ab:00:00:05
+        - ip addr add 10.0.0.5/24 dev eth1
+        - ip link set eth1 up
+
+  links:
+    - endpoints: [ "sw1:ge-0/0/0", "radius:eth1" ]
+    - endpoints: [ "sw1:ge-0/0/1", "srv-corp:eth1" ]
+    - endpoints: [ "sw1:ge-0/0/2", "srv-guest:eth1" ]
+    - endpoints: [ "sw1:ge-0/0/3", "h-dot1x:eth1" ]
+    - endpoints: [ "sw1:ge-0/0/4", "h-mac:eth1" ]
+    - endpoints: [ "sw1:ge-0/0/5", "h-guest:eth1" ]

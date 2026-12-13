@@ -1,0 +1,17 @@
+# 802.1X users (EAP-MD5). RADIUS tells the switch which VLAN to use.
+alice  Cleartext-Password := "alicepass"
+       Tunnel-Type = VLAN,
+       Tunnel-Medium-Type = IEEE-802,
+       Tunnel-Private-Group-Id = "corp"
+
+carol  Cleartext-Password := "carolpass"
+       Tunnel-Type = VLAN,
+       Tunnel-Medium-Type = IEEE-802,
+       Tunnel-Private-Group-Id = "guest"
+
+# MAC RADIUS: username and password are the MAC without colons.
+# This is h-mac (aa:c1:ab:00:00:04).
+aac1ab000004  Cleartext-Password := "aac1ab000004"
+       Tunnel-Type = VLAN,
+       Tunnel-Medium-Type = IEEE-802,
+       Tunnel-Private-Group-Id = "corp"

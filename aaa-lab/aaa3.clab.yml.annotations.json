@@ -1,0 +1,72 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "sw1",
+      "interfacePattern": "ge-0/0/{n:0}",
+      "position": {
+        "x": 400,
+        "y": 360
+      },
+      "icon": "switch"
+    },
+    {
+      "id": "radius",
+      "position": {
+        "x": 400,
+        "y": 180
+      },
+      "icon": "server"
+    },
+    {
+      "id": "srv-corp",
+      "position": {
+        "x": 540,
+        "y": 300
+      },
+      "icon": "server"
+    },
+    {
+      "id": "srv-guest",
+      "position": {
+        "x": 260,
+        "y": 300
+      },
+      "icon": "server"
+    },
+    {
+      "id": "h-dot1x",
+      "position": {
+        "x": 280,
+        "y": 540
+      },
+      "icon": "client"
+    },
+    {
+      "id": "h-mac",
+      "position": {
+        "x": 520,
+        "y": 540
+      },
+      "icon": "client"
+    },
+    {
+      "id": "h-guest",
+      "position": {
+        "x": 400,
+        "y": 540
+      },
+      "icon": "client"
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}
